@@ -7,88 +7,77 @@
 <script src="/chart.umd.js"></script>
 <style>
   :root {
-    --bg: #0b1620;
-    --panel: #10222f;
-    --panel-2: #142c3c;
-    --border: #1f3d4f;
-    --text: #e6f1f7;
-    --muted: #7fa2b4;
-    --accent: #f2b135;
-    --low: #3ecf8e;
-    --med: #f2b135;
-    --high: #ef5253;
+    --bg: #0b1620; --panel: #10222f; --panel-2: #142c3c; --border: #1f3d4f;
+    --text: #e6f1f7; --muted: #7fa2b4; --accent: #f2b135;
+    --low: #3ecf8e; --med: #f2b135; --high: #ef5253;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-  }
-  header {
-    padding: 22px 32px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { padding: 18px 32px; border-bottom: 1px solid var(--border);
+           display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; }
   header h1 span { color: var(--accent); }
   header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
-  .badge {
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
+  .head-right { display: flex; align-items: center; gap: 12px; }
+  .badge { font-size: 12px; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); }
   .badge.ok { color: var(--low); border-color: var(--low); }
-  main { padding: 28px 32px; max-width: 1300px; margin: 0 auto; }
-  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 28px; }
-  .kpi {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 18px;
-  }
+  .badge.bad { color: var(--high); border-color: var(--high); }
+  .who { font-size: 12px; color: var(--muted); }
+  .who b { color: var(--text); }
+  .logout { background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+            padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+  .logout:hover { border-color: var(--accent); }
+  main { padding: 24px 32px; max-width: 1300px; margin: 0 auto; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
   .kpi .val { font-size: 26px; font-weight: 700; }
   .kpi .label { font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .kpi.high .val { color: var(--high); }
-  .kpi.med .val { color: var(--med); }
-  .kpi.low .val { color: var(--low); }
-  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
-  .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-  }
+  .kpi.high .val { color: var(--high); } .kpi.med .val { color: var(--med); } .kpi.low .val { color: var(--low); }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
   .panel h2 { margin: 0 0 14px; font-size: 15px; color: var(--accent); }
-  .controls { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
-  button {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 9px 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 13px;
-  }
+  .controls { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  button { background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+           padding: 9px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; }
   button:hover { border-color: var(--accent); }
   button.primary { background: var(--accent); color: #10222f; font-weight: 600; border: none; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
   th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
   tr:hover td { background: rgba(255,255,255,0.02); }
-  .risk-pill {
-    display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 600; font-size: 12px;
-  }
+  .risk-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-weight: 600; font-size: 12px; }
   .ALLOW { background: rgba(62,207,142,.15); color: var(--low); }
   .STEP_UP_AUTH { background: rgba(242,177,53,.15); color: var(--med); }
   .BLOCK_AND_ESCALATE { background: rgba(239,82,83,.15); color: var(--high); }
   .reasons { color: var(--muted); font-size: 12px; }
-  .table-wrap { max-height: 480px; overflow-y: auto; }
+  .table-wrap { max-height: 420px; overflow-y: auto; }
+  .notif { font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .notif:last-child { border-bottom: none; }
+  .notif .tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; margin-right: 8px; }
+  .tag.SENT { background: rgba(62,207,142,.15); color: var(--low); }
+  .tag.SIMULATED { background: rgba(242,177,53,.15); color: var(--med); }
+  .empty { color: var(--muted); font-size: 13px; }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 24px; }
+
+  /* Floating AI help chat */
+  #chat-fab { position: fixed; right: 24px; bottom: 24px; width: 56px; height: 56px; border-radius: 50%;
+              background: var(--accent); color: #10222f; font-size: 24px; border: none; cursor: pointer;
+              box-shadow: 0 6px 20px rgba(0,0,0,.4); z-index: 50; }
+  #chat-panel { position: fixed; right: 24px; bottom: 92px; width: 360px; max-width: calc(100vw - 48px);
+                height: 460px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+                display: none; flex-direction: column; overflow: hidden; z-index: 50; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  #chat-panel.open { display: flex; }
+  #chat-head { padding: 12px 16px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 14px; }
+  #chat-head span { color: var(--accent); }
+  #chat-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; max-width: 85%; white-space: pre-wrap; }
+  .msg.user { align-self: flex-end; background: var(--accent); color: #10222f; }
+  .msg.bot { align-self: flex-start; background: var(--panel-2); }
+  #chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--border); }
+  #chat-input { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+                background: var(--panel-2); color: var(--text); font-size: 13px; }
+  #chat-input:focus { outline: none; border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -96,9 +85,13 @@
 <header>
   <div>
     <h1>Insider Threat <span>Detection</span> — Privileged Access Monitor</h1>
-    <p>AI-driven behavioral analysis · Risk-based access control · Tamper-evident audit trail</p>
+    <p>AI behavioural analysis · Per-user UEBA · Risk-based access control · Tamper-evident audit</p>
   </div>
-  <div id="audit-badge" class="badge">checking audit chain…</div>
+  <div class="head-right">
+    <span class="who" id="who"></span>
+    <div id="audit-badge" class="badge">checking audit chain…</div>
+    <button class="logout" onclick="logout()">Sign out</button>
+  </div>
 </header>
 
 <main>
@@ -111,15 +104,15 @@
   </div>
 
   <div class="grid2">
-    <div class="panel">
+    <div class="panel" style="margin-bottom:0;">
       <h2>Risk Distribution</h2>
-      <canvas id="riskChart" height="110"></canvas>
+      <canvas id="riskChart" height="120"></canvas>
     </div>
-    <div class="panel">
+    <div class="panel" style="margin-bottom:0;">
       <h2>Simulate Live Telemetry</h2>
       <p style="color:var(--muted); font-size:13px; margin-top:0;">
-        Simulates a new privileged-access event arriving from PAM/IAM/SIEM
-        telemetry and runs it through the detection engine in real time.
+        Simulates a privileged-access event arriving from PAM/IAM/SIEM telemetry
+        and runs it through the detection engine in real time.
       </p>
       <div class="controls">
         <button class="primary" onclick="simulate(false)">Simulate Normal Activity</button>
@@ -130,13 +123,18 @@
   </div>
 
   <div class="panel">
+    <h2>Alert Notifications (Blocked & Escalated)</h2>
+    <div id="notif-list"><div class="empty">No high-risk alerts dispatched yet.</div></div>
+  </div>
+
+  <div class="panel">
     <h2>Live Alerts — Ranked by Risk Score</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>User</th><th>Role</th><th>Action</th><th>Time</th>
-            <th>ML Score</th><th>Rule Score</th><th>Risk</th><th>Decision</th><th>Why</th>
+            <th>ML</th><th>Rule</th><th>UEBA</th><th>Risk</th><th>Decision</th><th>Why</th>
           </tr>
         </thead>
         <tbody id="alerts-body"></tbody>
@@ -146,16 +144,50 @@
 </main>
 
 <footer>
-  Hackathon Prototype — Problem Statement 1: Privileged Access Misuse & Insider Threat Detection.
-  Audit integrity secured via SHA3-512 hash chaining (PQC-ready architecture).
+  Problem Statement 1: Privileged Access Misuse & Insider Threat Detection.
+  Audit integrity secured via keyed HMAC-SHA3-512 hash chaining (PQC-ready).
 </footer>
 
-<script>
-const API = "";
+<!-- AI help chat -->
+<button id="chat-fab" onclick="toggleChat()" title="Ask the AI assistant">💬</button>
+<div id="chat-panel">
+  <div id="chat-head">Ask <span>AI</span> — Help & alert explanations</div>
+  <div id="chat-log">
+    <div class="msg bot">Hi! Ask me how the system works, what a decision means, or "why was the last alert flagged?"</div>
+  </div>
+  <form id="chat-form" onsubmit="return sendChat(event)">
+    <input id="chat-input" placeholder="Type a question…" autocomplete="off" />
+    <button class="primary" type="submit">Send</button>
+  </form>
+</div>
 
+<script>
+// ---- Auth gate -----------------------------------------------------------
+const token = localStorage.getItem("token");
+if (!token) location.replace("/login.html");
+
+document.getElementById("who").innerHTML =
+  `<b>${localStorage.getItem("display_name") || "User"}</b> · ${localStorage.getItem("role") || ""}`;
+
+function logout() {
+  localStorage.removeItem("token");
+  localStorage.removeItem("role");
+  localStorage.removeItem("display_name");
+  location.replace("/login.html");
+}
+
+async function authFetch(url, opts = {}) {
+  const res = await fetch(url, {
+    ...opts,
+    headers: { ...(opts.headers || {}), "Authorization": "Bearer " + token },
+  });
+  if (res.status === 401) { logout(); throw new Error("Session expired"); }
+  return res;
+}
+
+// ---- Dashboard -----------------------------------------------------------
 async function fetchStats() {
-  const res = await fetch(API + "/api/dashboard/stats");
-  const s = await res.json();
+  const s = await (await authFetch("/api/dashboard/stats")).json();
   document.getElementById("kpi-total").textContent = s.total_events;
   document.getElementById("kpi-high").textContent = s.high_risk;
   document.getElementById("kpi-med").textContent = s.medium_risk;
@@ -163,92 +195,107 @@ async function fetchStats() {
   document.getElementById("kpi-users").textContent = s.users_monitored;
 
   const badge = document.getElementById("audit-badge");
+  badge.classList.remove("ok", "bad");
   if (s.audit_chain_valid) {
-    badge.textContent = `Audit chain verified ✓ (${s.audit_chain_length} records)`;
+    badge.textContent = `Audit chain verified ✓ (${s.audit_chain_length})`;
     badge.classList.add("ok");
   } else {
     badge.textContent = "Audit chain INTEGRITY FAILURE";
+    badge.classList.add("bad");
   }
 
-  // Chart rendering is wrapped so a chart failure (e.g. Chart.js didn't load)
-  // can never block the rest of the dashboard from updating.
-  try {
-    updateChart(s.low_risk, s.medium_risk, s.high_risk);
-  } catch (err) {
-    console.error("Chart render failed:", err);
-    const chartPanel = document.getElementById("riskChart")?.parentElement;
-    if (chartPanel && !document.getElementById("chart-error-note")) {
-      const note = document.createElement("p");
-      note.id = "chart-error-note";
-      note.style.color = "var(--muted)";
-      note.style.fontSize = "12px";
-      note.textContent = "Chart library failed to load — KPIs and alerts above/below are still live.";
-      chartPanel.appendChild(note);
-    }
-  }
+  try { updateChart(s.low_risk, s.medium_risk, s.high_risk); }
+  catch (err) { console.error("Chart render failed:", err); }
 }
 
 let chart;
 function updateChart(low, med, high) {
-  if (typeof Chart === "undefined") {
-    throw new Error("Chart.js is not loaded");
-  }
-  const ctx = document.getElementById("riskChart");
+  if (typeof Chart === "undefined") throw new Error("Chart.js is not loaded");
   const data = {
-    labels: ["Low (Allow)", "Medium (Step-Up Auth)", "High (Block & Escalate)"],
-    datasets: [{
-      data: [low, med, high],
-      backgroundColor: ["#3ecf8e", "#f2b135", "#ef5253"],
-      borderWidth: 0,
-    }]
+    labels: ["Low (Allow)", "Medium (Step-Up)", "High (Block)"],
+    datasets: [{ data: [low, med, high], backgroundColor: ["#3ecf8e", "#f2b135", "#ef5253"], borderWidth: 0 }],
   };
   if (chart) { chart.data = data; chart.update(); return; }
-  chart = new Chart(ctx, {
-    type: "doughnut",
-    data,
-    options: { plugins: { legend: { position: "bottom", labels: { color: "#e6f1f7" } } } }
+  chart = new Chart(document.getElementById("riskChart"), {
+    type: "doughnut", data,
+    options: { plugins: { legend: { position: "bottom", labels: { color: "#e6f1f7" } } } },
   });
 }
 
 async function fetchAlerts() {
-  const res = await fetch(API + "/api/alerts?limit=60");
-  const alerts = await res.json();
-  const body = document.getElementById("alerts-body");
-  body.innerHTML = alerts.map(a => `
+  const alerts = await (await authFetch("/api/alerts?limit=60")).json();
+  document.getElementById("alerts-body").innerHTML = alerts.map(a => `
     <tr>
-      <td>${a.user_id}</td>
-      <td>${a.role}</td>
-      <td>${a.action}</td>
+      <td>${a.user_id}</td><td>${a.role}</td><td>${a.action}</td>
       <td>${new Date(a.timestamp).toLocaleString()}</td>
-      <td>${a.ml_anomaly_score}</td>
-      <td>${a.rule_score}</td>
+      <td>${a.ml_anomaly_score}</td><td>${a.rule_score}</td><td>${a.baseline_score ?? "–"}</td>
       <td><strong>${a.risk_score}</strong></td>
       <td><span class="risk-pill ${a.decision}">${a.decision.replaceAll("_"," ")}</span></td>
-      <td class="reasons">${a.reasons.join("; ")}</td>
-    </tr>
-  `).join("");
+      <td class="reasons">${(a.reasons || []).join("; ")}</td>
+    </tr>`).join("");
+}
+
+async function fetchNotifications() {
+  const list = await (await authFetch("/api/notifications?limit=25")).json();
+  const el = document.getElementById("notif-list");
+  if (!list.length) { el.innerHTML = `<div class="empty">No high-risk alerts dispatched yet.</div>`; return; }
+  el.innerHTML = list.map(n => `
+    <div class="notif">
+      <span class="tag ${n.status}">${n.status}</span>
+      <strong>${n.user_id}</strong> · risk ${n.risk_score} · ${new Date(n.created_at).toLocaleString()}
+      <div class="reasons">${n.detail}</div>
+    </div>`).join("");
 }
 
 async function simulate(forceAnomalous) {
   const resultDiv = document.getElementById("sim-result");
-  resultDiv.textContent = "Sending event to detection engine...";
-  const res = await fetch(API + "/api/simulate/event", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ force_anomalous: forceAnomalous })
-  });
-  const r = await res.json();
-  resultDiv.textContent = `Event for ${r.user_id} scored ${r.risk_score} → ${r.decision.replaceAll("_"," ")}`;
+  resultDiv.textContent = "Sending event to detection engine…";
+  const r = await (await authFetch("/api/simulate/event", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ force_anomalous: forceAnomalous }),
+  })).json();
+  let msg = `Event for ${r.user_id} scored ${r.risk_score} → ${r.decision.replaceAll("_"," ")}`;
+  if (r.notification) msg += ` · alert ${r.notification.status}`;
+  resultDiv.textContent = msg;
   await refreshAll();
 }
 
 async function refreshAll() {
-  // Run independently via allSettled: if one fails (e.g. a network hiccup),
-  // it should never prevent the other from updating.
-  const results = await Promise.allSettled([fetchStats(), fetchAlerts()]);
-  results.forEach((r) => {
-    if (r.status === "rejected") console.error("Dashboard refresh error:", r.reason);
-  });
+  const results = await Promise.allSettled([fetchStats(), fetchAlerts(), fetchNotifications()]);
+  results.forEach(r => { if (r.status === "rejected") console.error("Refresh error:", r.reason); });
+}
+
+// ---- AI chat -------------------------------------------------------------
+function toggleChat() { document.getElementById("chat-panel").classList.toggle("open"); }
+
+function addMsg(text, who) {
+  const log = document.getElementById("chat-log");
+  const div = document.createElement("div");
+  div.className = "msg " + who;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+async function sendChat(e) {
+  e.preventDefault();
+  const input = document.getElementById("chat-input");
+  const message = input.value.trim();
+  if (!message) return false;
+  input.value = "";
+  addMsg(message, "user");
+  const thinking = addMsg("…", "bot");
+  try {
+    const r = await (await authFetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    })).json();
+    thinking.textContent = r.reply;
+  } catch (err) {
+    thinking.textContent = "Error contacting assistant.";
+  }
+  return false;
 }
 
 refreshAll();

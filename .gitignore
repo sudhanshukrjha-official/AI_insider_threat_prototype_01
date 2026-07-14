@@ -18,3 +18,7 @@ env/
 
 # Logs
 *.log
+
+# SQLite database (runtime data)
+*.db
+insider_threat.db

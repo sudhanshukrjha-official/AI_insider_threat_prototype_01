@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Sign in — Insider Threat Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  :root {
+    --bg: #0b1620; --panel: #10222f; --panel-2: #142c3c; --border: #1f3d4f;
+    --text: #e6f1f7; --muted: #7fa2b4; --accent: #f2b135; --high: #ef5253;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 34px 32px; width: 360px; box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  h1 span { color: var(--accent); }
+  p.sub { margin: 0 0 22px; color: var(--muted); font-size: 13px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 14px 0 6px; }
+  input {
+    width: 100%; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--text); font-size: 14px;
+  }
+  input:focus { outline: none; border-color: var(--accent); }
+  button {
+    width: 100%; margin-top: 22px; padding: 12px; border: none; border-radius: 9px;
+    background: var(--accent); color: #10222f; font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  .err { color: var(--high); font-size: 13px; margin-top: 14px; min-height: 18px; }
+  .hint {
+    margin-top: 20px; padding: 12px 14px; background: var(--panel-2); border-radius: 9px;
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+  .hint code { color: var(--text); }
+</style>
+</head>
+<body>
+  <form class="card" id="login-form">
+    <h1>Insider Threat <span>Monitor</span></h1>
+    <p class="sub">Privileged Access Misuse Detection — sign in</p>
+
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" autofocus />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" />
+
+    <button type="submit" id="submit-btn">Sign in</button>
+    <div class="err" id="err"></div>
+
+    <div class="hint">
+      <strong>Demo accounts</strong><br />
+      SOC Admin — <code>admin</code> / <code>admin123</code><br />
+      Analyst — <code>analyst</code> / <code>analyst123</code>
+    </div>
+  </form>
+
+<script>
+// Already signed in? Go straight to the dashboard.
+if (localStorage.getItem("token")) location.replace("/");
+
+const form = document.getElementById("login-form");
+const errEl = document.getElementById("err");
+const btn = document.getElementById("submit-btn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  errEl.textContent = "";
+  btn.disabled = true; btn.textContent = "Signing in…";
+  try {
+    const res = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value,
+      }),
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.detail || "Login failed");
+    }
+    const data = await res.json();
+    localStorage.setItem("token", data.access_token);
+    localStorage.setItem("role", data.role);
+    localStorage.setItem("display_name", data.display_name);
+    location.replace("/");
+  } catch (err) {
+    errEl.textContent = err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Sign in";
+  }
+});
+</script>
+</body>
+</html>
